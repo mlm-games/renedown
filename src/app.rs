@@ -372,7 +372,10 @@ pub fn app(_s: &mut Scheduler, initial_content: Option<String>) -> View {
         .background(theme().background)
         .on_size_changed({
             let compact = compact.clone();
-            move |size| compact.set(size.x < COMPACT_BREAKPOINT)
+            move |size| {
+                let width_dp = repose_core::px_to_dp(repose_core::Px(size.x)).0;
+                compact.set(width_dp < COMPACT_BREAKPOINT)
+            }
         }))
     .child(
         View::new(0, ViewKind::Box)
