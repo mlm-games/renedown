@@ -4,7 +4,7 @@ use pulldown_cmark::{
     Options, Parser, Tag, TagEnd, TextMergeStream,
 };
 use repose_core::scroll::ScrollBinding;
-use repose_core::{FontWeight, PaddingValues, TextDecoration, clipboard::copy_to_clipboard, prelude::*};
+use repose_core::{FontWeight, PaddingValues, TextDecoration, clipboard::copy_to_clipboard, prelude::*, Dp, Sp};
 use repose_material::material3::{DividerConfig, HorizontalDivider, IconButton, IconButtonConfig};
 use repose_material::{Icon, material_symbols};
 use repose_ui::scroll::{remember_horizontal_scroll_state, HorizontalScrollArea};
@@ -703,12 +703,12 @@ fn render_block(block: &Block, on_link: Rc<dyn Fn(String)>) -> View {
             Box(Modifier::new()
                 .fill_max_width()
                 .background(theme().surface_container)
-                .clip_rounded(14.0)
-                .border(1.0, theme().outline_variant, 14.0))
+                .clip_rounded(Dp(14.0))
+                .border(Dp(1.0), theme().outline_variant, Dp(14.0)))
             .child(
                 Row(Modifier::new().fill_max_width()).child((
-                    Box(Modifier::new().width(5.0).background(theme().primary)),
-                    Box(Modifier::new().flex_grow(1.0).padding(14.0))
+                    Box(Modifier::new().width(Dp(5.0)).background(theme().primary)),
+                    Box(Modifier::new().flex_grow(1.0).padding(Dp(14.0)))
                         .child(Column(Modifier::new().fill_max_width()).child(children)),
                 )),
             )
@@ -726,46 +726,46 @@ fn render_block(block: &Block, on_link: Rc<dyn Fn(String)>) -> View {
                 Box(Modifier::new()
                     .fill_max_width()
                     .background(theme().surface_container)
-                    .clip_rounded(16.0)
-                    .border(1.0, theme().outline_variant, 16.0))
+                    .clip_rounded(Dp(16.0))
+                    .border(Dp(1.0), theme().outline_variant, Dp(16.0)))
                 .child(
                     Column(Modifier::new().fill_max_width()).child((
                         Row(Modifier::new()
                             .fill_max_width()
                             .padding_values(PaddingValues {
-                                left: 14.0,
-                                right: 8.0,
-                                top: 8.0,
-                                bottom: 4.0,
+                                left: Dp(14.0),
+                                right: Dp(8.0),
+                                top: Dp(8.0),
+                                bottom: Dp(4.0),
                             }))
                         .child((
                             lang.as_ref().map_or(Box(Modifier::new()), |l| {
                                 Box(Modifier::new()
                                     .background(theme().secondary_container)
-                                    .clip_rounded(999.0)
+                                    .clip_rounded(Dp(999.0))
                                     .padding_values(PaddingValues {
-                                        left: 8.0,
-                                        right: 8.0,
-                                        top: 4.0,
-                                        bottom: 4.0,
+                                        left: Dp(8.0),
+                                        right: Dp(8.0),
+                                        top: Dp(4.0),
+                                        bottom: Dp(4.0),
                                     })
                                     .align_items(AlignItems::CENTER)
                                     .justify_content(JustifyContent::CENTER))
                                 .child(
                                     Text(l.clone())
                                         .font_family("monospace")
-                                        .size(11.0)
+                                        .size(Sp(11.0))
                                         .color(theme().on_secondary_container),
                                 )
                             }),
                             Spacer(),
                             IconButton(
                                 Icon(Symbols::CONTENT_COPY)
-                                    .size(18.0)
+                                    .size(Sp(18.0))
                                     .color(theme().on_surface.with_alpha_f32(0.6)),
                                 move || copy_to_clipboard(&orig_code),
                                 IconButtonConfig {
-                                    container_size: Some(32.0),
+                                    container_size: Some(Dp(32.0)),
                                     colors: repose_material::material3::IconButtonColors {
                                         container_color: Color::TRANSPARENT,
                                         content_color: theme().on_surface.with_alpha_f32(0.6),
@@ -779,7 +779,7 @@ fn render_block(block: &Block, on_link: Rc<dyn Fn(String)>) -> View {
                         HorizontalScrollArea(
                             Modifier::new(),
                             hscroll,
-                            Box(Modifier::new().padding(14.0))
+                            Box(Modifier::new().padding(Dp(14.0)))
                                 .child(highlight_code(&code_text, lang.as_deref())),
                         ),
                     )),
@@ -812,10 +812,10 @@ fn render_block(block: &Block, on_link: Rc<dyn Fn(String)>) -> View {
             Box(Modifier::new()
                 .fill_max_width()
                 .padding_values(PaddingValues {
-                    left: 20.0,
-                    right: 0.0,
-                    top: 0.0,
-                    bottom: 0.0,
+                    left: Dp(20.0),
+                    right: Dp(0.0),
+                    top: Dp(0.0),
+                    bottom: Dp(0.0),
                 }))
             .child(Column(Modifier::new().fill_max_width()).child(rendered))
         }
@@ -841,18 +841,18 @@ fn render_block(block: &Block, on_link: Rc<dyn Fn(String)>) -> View {
             Box(Modifier::new()
                 .fill_max_width()
                 .background(theme().surface_container)
-                .clip_rounded(12.0)
-                .border(1.0, theme().outline_variant, 12.0)
-                .padding(12.0))
+                .clip_rounded(Dp(12.0))
+                .border(Dp(1.0), theme().outline_variant, Dp(12.0))
+                .padding(Dp(12.0)))
             .child(
                 Column(Modifier::new().fill_max_width()).child((
                     Text(format!("metadata ({label})"))
-                        .size(11.0)
+                        .size(Sp(11.0))
                         .color(theme().primary),
                     vspace(4.0),
                     Text(body.trim().to_string())
                         .font_family("monospace")
-                        .size(12.0)
+                        .size(Sp(12.0))
                         .color(theme().on_surface_variant),
                 )),
             )
@@ -869,13 +869,13 @@ fn render_block(block: &Block, on_link: Rc<dyn Fn(String)>) -> View {
             Box(Modifier::new()
                 .fill_max_width()
                 .background(theme().surface_container)
-                .clip_rounded(12.0)
-                .border(1.0, theme().outline_variant, 12.0)
-                .padding(12.0))
+                .clip_rounded(Dp(12.0))
+                .border(Dp(1.0), theme().outline_variant, Dp(12.0))
+                .padding(Dp(12.0)))
             .child(
                 Column(Modifier::new().fill_max_width()).child((
                     Text(format!("[^{label}]"))
-                        .size(11.0)
+                        .size(Sp(11.0))
                         .color(theme().primary),
                     vspace(4.0),
                     Column(Modifier::new().fill_max_width()).child(children),
@@ -895,14 +895,14 @@ fn render_block(block: &Block, on_link: Rc<dyn Fn(String)>) -> View {
                 .fill_max_width()
                 .horizontal_scroll(h_binding)
                 .background(theme().surface_container_high)
-                .clip_rounded(12.0)
+                .clip_rounded(Dp(12.0))
                 .overflow(repose_core::Overflow::Visible)
-                .border(1.0, theme().outline_variant, 12.0)
+                .border(Dp(1.0), theme().outline_variant, Dp(12.0))
                 .padding_values(PaddingValues {
-                    left: 14.0,
-                    right: 14.0,
-                    top: 12.0,
-                    bottom: 12.0,
+                    left: Dp(14.0),
+                    right: Dp(14.0),
+                    top: Dp(12.0),
+                    bottom: Dp(12.0),
                 }))
             .child(
                 Row(Modifier::new()
@@ -947,7 +947,7 @@ fn render_heading(
         Some(
             Text(txt)
                 .font_family("monospace")
-                .size(10.0)
+                .size(Sp(10.0))
                 .color(theme().on_surface_variant),
         )
     } else {
@@ -976,8 +976,8 @@ fn render_list_item(marker: &str, blocks: &[Block], on_link: Rc<dyn Fn(String)>)
     );
 
     Row(Modifier::new().fill_max_width()).child((
-        Box(Modifier::new().width(30.0))
-            .child(Text(marker.to_string()).size(15.0).color(theme().primary)),
+        Box(Modifier::new().width(Dp(30.0)))
+            .child(Text(marker.to_string()).size(Sp(15.0)).color(theme().primary)),
         Box(Modifier::new().flex_grow(1.0))
             .child(Column(Modifier::new().fill_max_width()).child(rendered)),
     ))
@@ -1020,8 +1020,8 @@ fn render_table(
         Box(Modifier::new()
             .fill_max_width()
             .background(theme().surface_container_low)
-            .clip_rounded(16.0)
-            .border(1.0, theme().outline_variant, 16.0))
+            .clip_rounded(Dp(16.0))
+            .border(Dp(1.0), theme().outline_variant, Dp(16.0)))
         .child(Column(Modifier::new().fill_max_width()).child(row_views)),
     )
 }
@@ -1048,7 +1048,7 @@ fn render_table_row(
 
             let justify = cell_justify(alignments.get(idx));
 
-            Box(Modifier::new().flex_grow(1.0).flex_basis(0.0).padding(10.0)).child(
+            Box(Modifier::new().flex_grow(1.0).flex_basis(Dp(0.0)).padding(Dp(10.0))).child(
                 Row(Modifier::new().fill_max_width().justify_content(justify))
                     .child(render_rich_text(cell, style, on_link.clone())),
             )
@@ -1095,8 +1095,8 @@ fn render_definition_list(entries: &[DefinitionListEntry], on_link: Rc<dyn Fn(St
                         6.0,
                     );
                     Row(Modifier::new().fill_max_width()).child((
-                        Box(Modifier::new().width(18.0))
-                            .child(Text("—".to_string()).size(14.0).color(theme().outline)),
+                        Box(Modifier::new().width(Dp(18.0)))
+                            .child(Text("—".to_string()).size(Sp(14.0)).color(theme().outline)),
                         Box(Modifier::new().flex_grow(1.0))
                             .child(Column(Modifier::new().fill_max_width()).child(def_children)),
                     ))
@@ -1120,9 +1120,9 @@ fn render_definition_list(entries: &[DefinitionListEntry], on_link: Rc<dyn Fn(St
     Box(Modifier::new()
         .fill_max_width()
         .background(theme().surface_container_low)
-        .clip_rounded(14.0)
-        .border(1.0, theme().outline_variant, 14.0)
-        .padding(14.0))
+        .clip_rounded(Dp(14.0))
+        .border(Dp(1.0), theme().outline_variant, Dp(14.0))
+        .padding(Dp(14.0)))
     .child(Column(Modifier::new().fill_max_width()).child(rendered))
 }
 
@@ -1130,13 +1130,13 @@ fn html_pre(html: &str, bg: Color) -> View {
     Box(Modifier::new()
         .fill_max_width()
         .background(bg)
-        .clip_rounded(12.0)
-        .border(1.0, theme().outline_variant, 12.0)
-        .padding(12.0))
+        .clip_rounded(Dp(12.0))
+        .border(Dp(1.0), theme().outline_variant, Dp(12.0))
+        .padding(Dp(12.0)))
     .child(
         Text(html.trim().to_string())
             .font_family("monospace")
-            .size(12.0)
+            .size(Sp(12.0))
             .color(theme().on_surface_variant),
     )
 }
@@ -1145,7 +1145,7 @@ fn render_rich_text(inlines: &[Inline], style: InlineStyle, on_link: Rc<dyn Fn(S
     let mut rows: Vec<View> = split_hard_breaks(inlines)
         .into_iter()
         .map(|line| {
-            FlowRow(Modifier::new().fill_max_width()).child(render_inlines(
+            FlowRow(Modifier::new().fill_max_width(), FlowRowConfig::default()).child(render_inlines(
                 &line,
                 style,
                 on_link.clone(),
@@ -1176,7 +1176,7 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
                     text,
                     spans: s.into(),
                 })
-                .size(base.size)
+                .size(Sp(base.size))
                 .color(base.color),
             );
         }
@@ -1258,7 +1258,7 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
                 let text = plain_text(children);
                 views.push(
                     Box(Modifier::new().translate(0.0, -base.size * 0.15))
-                        .child(Text(text).size(child_style.size).color(child_style.color)),
+                        .child(Text(text).size(Sp(child_style.size)).color(child_style.color)),
                 );
             }
 
@@ -1271,7 +1271,7 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
                 let text = plain_text(children);
                 views.push(
                     Box(Modifier::new().translate(0.0, base.size * 0.7))
-                        .child(Text(text).size(child_style.size).color(child_style.color)),
+                        .child(Text(text).size(Sp(child_style.size)).color(child_style.color)),
                 );
             }
 
@@ -1297,12 +1297,12 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
                     children.insert(
                         0,
                         Text("[[".to_string())
-                            .size(base.size)
+                            .size(Sp(base.size))
                             .color(theme().outline),
                     );
                     children.push(
                         Text("]]".to_string())
-                            .size(base.size)
+                            .size(Sp(base.size))
                             .color(theme().outline),
                     );
                 }
@@ -1311,7 +1311,7 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
                     Box(Modifier::new()
                         .clickable()
                         .on_click(move || handler(url_clone.clone())))
-                    .child(FlowRow(Modifier::new()).child(children)),
+                    .child(FlowRow(Modifier::new(), FlowRowConfig::default()).child(children)),
                 );
             }
 
@@ -1339,19 +1339,19 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
                 views.push(
                     Box(Modifier::new()
                         .background(theme().surface_container)
-                        .clip_rounded(10.0)
-                        .border(1.0, theme().outline_variant, 10.0)
+                        .clip_rounded(Dp(10.0))
+                        .border(Dp(1.0), theme().outline_variant, Dp(10.0))
                         .padding_values(PaddingValues {
-                            left: 8.0,
-                            right: 8.0,
-                            top: 5.0,
-                            bottom: 5.0,
+                            left: Dp(8.0),
+                            right: Dp(8.0),
+                            top: Dp(5.0),
+                            bottom: Dp(5.0),
                         })
                         .clickable()
                         .on_click(move || handler(url_clone.clone())))
                     .child(
                         Text(format!("🖼 {alt}{hint}"))
-                            .size((base.size - 1.0).max(11.0))
+                            .size(Sp((base.size - 1.0).max(11.0)))
                             .color(theme().primary),
                     ),
                 );
@@ -1363,13 +1363,13 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
                 views.push(
                     Box(Modifier::new()
                         .background(theme().surface_container_high)
-                        .clip_rounded(6.0)
+                        .clip_rounded(Dp(6.0))
                         .overflow(repose_core::Overflow::Visible)
                         .padding_values(PaddingValues {
-                            left: 5.0,
-                            right: 5.0,
-                            top: 0.0,
-                            bottom: 0.0,
+                            left: Dp(5.0),
+                            right: Dp(5.0),
+                            top: Dp(0.0),
+                            bottom: Dp(0.0),
                         }))
                     .child(
                         Column(
@@ -1387,16 +1387,16 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
                 views.push(
                     Box(Modifier::new()
                         .background(theme().secondary_container)
-                        .clip_rounded(999.0)
+                        .clip_rounded(Dp(999.0))
                         .padding_values(PaddingValues {
-                            left: 4.0,
-                            right: 4.0,
-                            top: 1.0,
-                            bottom: 1.0,
+                            left: Dp(4.0),
+                            right: Dp(4.0),
+                            top: Dp(1.0),
+                            bottom: Dp(1.0),
                         }))
                     .child(
                         Text(format!("[{label}]"))
-                            .size(10.0)
+                            .size(Sp(10.0))
                             .color(theme().on_secondary_container),
                     ),
                 );
@@ -1408,14 +1408,14 @@ fn render_inlines(inlines: &[Inline], base: InlineStyle, on_link: Rc<dyn Fn(Stri
 
             Inline::HardBreak => {
                 flush(&mut views, &mut text_buf, &mut spans);
-                views.push(Box(Modifier::new().fill_max_width().height(0.0)));
+                views.push(Box(Modifier::new().fill_max_width().height(Dp(0.0))));
             }
 
             Inline::TaskMarker(checked) => {
                 flush(&mut views, &mut text_buf, &mut spans);
                 views.push(
                     Text(if *checked { "☑ " } else { "☐ " }.to_string())
-                        .size(base.size)
+                        .size(Sp(base.size))
                         .color(theme().primary),
                 );
             }
@@ -1523,18 +1523,18 @@ fn accumulate_text_inlines(
 fn inline_code_chip(text: &str, base_size: f32, color: Color) -> View {
     Box(Modifier::new()
         .background(theme().surface_container_high)
-        .clip_rounded(7.0)
-        .border(1.0, theme().outline_variant, 7.0)
+        .clip_rounded(Dp(7.0))
+        .border(Dp(1.0), theme().outline_variant, Dp(7.0))
         .padding_values(PaddingValues {
-            left: 5.0,
-            right: 5.0,
-            top: 2.0,
-            bottom: 2.0,
+            left: Dp(5.0),
+            right: Dp(5.0),
+            top: Dp(2.0),
+            bottom: Dp(2.0),
         }))
     .child(
         Text(text.to_string())
             .font_family("monospace")
-            .size((base_size - 1.5).max(11.0))
+            .size(Sp((base_size - 1.5).max(11.0)))
             .color(color),
     )
 }
@@ -1542,17 +1542,17 @@ fn inline_code_chip(text: &str, base_size: f32, color: Color) -> View {
 fn inline_html_chip(text: &str, size: f32) -> View {
     Box(Modifier::new()
         .background(theme().surface_container)
-        .clip_rounded(4.0)
+        .clip_rounded(Dp(4.0))
         .padding_values(PaddingValues {
-            left: 4.0,
-            right: 4.0,
-            top: 1.0,
-            bottom: 1.0,
+            left: Dp(4.0),
+            right: Dp(4.0),
+            top: Dp(1.0),
+            bottom: Dp(1.0),
         }))
     .child(
         Text(text.to_string())
             .font_family("monospace")
-            .size(size)
+            .size(Sp(size))
             .color(theme().on_surface_variant),
     )
 }
@@ -1622,7 +1622,7 @@ fn intersperse_vertical(children: Vec<View>, gap: f32) -> Vec<View> {
 }
 
 fn vspace(dp: f32) -> View {
-    Box(Modifier::new().height(dp).width(1.0))
+    Box(Modifier::new().height(Dp(dp)).width(Dp(1.0)))
 }
 
 fn highlight_code(code: &str, lang: Option<&str>) -> View {
@@ -1663,7 +1663,7 @@ fn highlight_code(code: &str, lang: Option<&str>) -> View {
 
     AnnotatedText(builder.build())
         .font_family("monospace")
-        .size(15.0)
+        .size(Sp(15.0))
 }
 
 #[cfg(test)]

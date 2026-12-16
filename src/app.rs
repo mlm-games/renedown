@@ -1,7 +1,7 @@
 use crate::file_picker::{self, SaveOutcome};
 use crate::markdown::MarkdownDocument;
 use repose_core::scroll::ScrollBinding;
-use repose_core::{PaddingValues, prelude::*, set_theme_default, signal};
+use repose_core::{PaddingValues, prelude::*, set_theme_default, signal, Dp, Sp};
 use repose_material::material3::*;
 use repose_material::{Icon, material_symbols};
 use repose_ui::scroll::remember_scroll_state;
@@ -246,12 +246,12 @@ pub fn app(_s: &mut Scheduler, initial_content: Option<String>) -> View {
                 preview_view(current_doc.text.clone(), on_link.clone()),
             ),
         };
-        Column(Modifier::new().fill_max_size().padding(12.0)).child(pane_content)
+        Column(Modifier::new().fill_max_size().padding(Dp(12.0))).child(pane_content)
     } else {
         Row(Modifier::new()
             .fill_max_size()
-            .padding(18.0)
-            .column_gap(18.0))
+            .padding(Dp(18.0))
+            .column_gap(Dp(18.0)))
         .child((
             Box(Modifier::new().fill_max_height().flex_grow(1.0)).child(panel(
                 "Editor",
@@ -303,21 +303,21 @@ pub fn app(_s: &mut Scheduler, initial_content: Option<String>) -> View {
         Row(Modifier::new()
             .fill_max_width()
             .padding_values(PaddingValues {
-                left: 16.0,
-                right: 8.0,
-                top: 0.0,
-                bottom: 0.0,
+                left: Dp(16.0),
+                right: Dp(8.0),
+                top: Dp(0.0),
+                bottom: Dp(0.0),
             })
             .align_items(AlignItems::CENTER)
             .background(theme().error_container))
         .child((
-            Text(label).size(14.0).color(theme().on_error_container),
+            Text(label).size(Sp(14.0)).color(theme().on_error_container),
             Spacer(),
             TextButton(Modifier::new(), on_cancel, ButtonConfig::default(), || {
-                Text("Cancel").size(13.0)
+                Text("Cancel").size(Sp(13.0))
             }),
             TextButton(Modifier::new(), on_confirm, ButtonConfig::default(), || {
-                Text("Discard").size(13.0).color(theme().on_error_container)
+                Text("Discard").size(Sp(13.0)).color(theme().on_error_container)
             }),
         ))
     });
@@ -401,12 +401,12 @@ fn top_bar(
     }
 
     actions.push(IconButton(
-        Icon(Symbols::FOLDER_OPEN).size(20.0),
+        Icon(Symbols::FOLDER_OPEN).size(Sp(20.0)),
         on_open,
         IconButtonConfig::default(),
     ));
     actions.push(IconButton(
-        Icon(Symbols::SAVE).size(20.0),
+        Icon(Symbols::SAVE).size(Sp(20.0)),
         on_save,
         IconButtonConfig::default(),
     ));
@@ -417,8 +417,8 @@ fn top_bar(
         || {
             Row(Modifier::new()
                 .align_items(AlignItems::CENTER)
-                .column_gap(4.0))
-            .child((Icon(Symbols::CLOSE).size(18.0), Text("Clear").size(14.0)))
+                .column_gap(Dp(4.0)))
+            .child((Icon(Symbols::CLOSE).size(Sp(18.0)), Text("Clear").size(Sp(14.0))))
         },
     ));
 
@@ -436,14 +436,14 @@ fn top_bar(
         Box(Modifier::new()
             .fill_max_width()
             .padding_values(PaddingValues {
-                left: 16.0,
-                right: 16.0,
-                top: 0.0,
-                bottom: 10.0,
+                left: Dp(16.0),
+                right: Dp(16.0),
+                top: Dp(0.0),
+                bottom: Dp(10.0),
             }))
         .child(
             Text("Markdown editor · desktop / web / Android")
-                .size(12.0)
+                .size(Sp(12.0))
                 .color(theme().on_surface_variant),
         ),
         divider(),
@@ -465,7 +465,7 @@ fn segmented(
             FilterChip(
                 selected,
                 move || on_select(value),
-                Text(*label).size(13.0),
+                Text(*label).size(Sp(13.0)),
                 None,
                 None,
                 ChipConfig::default(),
@@ -475,7 +475,7 @@ fn segmented(
 
     Row(Modifier::new()
         .align_items(AlignItems::CENTER)
-        .column_gap(6.0))
+        .column_gap(Dp(6.0)))
     .child(children)
 }
 
@@ -486,13 +486,13 @@ fn status_bar(doc: &str, dirty: bool, last_link: &str, on_dismiss: impl Fn() + '
 
     let mut children: Vec<View> = vec![
         Text(format!("{lines} lines · {words} words · {chars} chars"))
-            .size(12.0)
+            .size(Sp(12.0))
             .color(theme().on_surface_variant),
     ];
 
     if dirty {
         children.push(hspace(8.0));
-        children.push(Text("● unsaved").size(12.0).color(theme().error));
+        children.push(Text("● unsaved").size(Sp(12.0)).color(theme().error));
     }
 
     children.push(Spacer());
@@ -500,7 +500,7 @@ fn status_bar(doc: &str, dirty: bool, last_link: &str, on_dismiss: impl Fn() + '
     if !last_link.is_empty() {
         children.push(
             Text(format!("Link: {last_link}"))
-                .size(12.0)
+                .size(Sp(12.0))
                 .color(theme().primary)
                 .url(last_link.to_string()),
         );
@@ -509,7 +509,7 @@ fn status_bar(doc: &str, dirty: bool, last_link: &str, on_dismiss: impl Fn() + '
             Modifier::new(),
             on_dismiss,
             ButtonConfig::default(),
-            || Text("Dismiss").size(12.0),
+            || Text("Dismiss").size(Sp(12.0)),
         ));
     }
 
@@ -517,10 +517,10 @@ fn status_bar(doc: &str, dirty: bool, last_link: &str, on_dismiss: impl Fn() + '
         .fill_max_width()
         .background(theme().surface)
         .padding_values(PaddingValues {
-            left: 12.0,
-            right: 12.0,
-            top: 8.0,
-            bottom: 8.0,
+            left: Dp(12.0),
+            right: Dp(12.0),
+            top: Dp(8.0),
+            bottom: Dp(8.0),
         }))
     .child(
         Row(Modifier::new()
@@ -534,21 +534,21 @@ fn panel(title: &str, subtitle: &str, body: View) -> View {
     Box(Modifier::new()
         .fill_max_size()
         .background(theme().surface_container_low)
-        .clip_rounded(22.0)
-        .border(1.0, theme().outline_variant, 22.0))
+        .clip_rounded(Dp(22.0))
+        .border(Dp(1.0), theme().outline_variant, Dp(22.0)))
     .child(
         Column(Modifier::new().fill_max_size()).child((
             Box(Modifier::new()
                 .fill_max_width()
                 .padding_values(PaddingValues {
-                    left: 18.0,
-                    right: 18.0,
-                    top: 14.0,
-                    bottom: 12.0,
+                    left: Dp(18.0),
+                    right: Dp(18.0),
+                    top: Dp(14.0),
+                    bottom: Dp(12.0),
                 }))
             .child(Column(Modifier::new()).child((
-                Text(title).size(16.0).color(theme().on_surface),
-                Text(subtitle).size(11.0).color(theme().on_surface_variant),
+                Text(title).size(Sp(16.0)).color(theme().on_surface),
+                Text(subtitle).size(Sp(11.0)).color(theme().on_surface_variant),
             ))),
             divider(),
             Box(Modifier::new().fill_max_size().flex_grow(1.0)).child(body),
@@ -574,7 +574,7 @@ fn preview_view(value: String, on_link: Rc<dyn Fn(String)>) -> View {
         Modifier::new()
             .fill_max_size()
             .background(theme().surface_container_lowest)
-            .padding(18.0),
+            .padding(Dp(18.0)),
     )
 }
 
@@ -583,5 +583,5 @@ fn divider() -> View {
 }
 
 fn hspace(dp: f32) -> View {
-    Box(Modifier::new().width(dp).height(1.0))
+    Box(Modifier::new().width(Dp(dp)).height(Dp(1.0)))
 }

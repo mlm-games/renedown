@@ -64,12 +64,12 @@ scheme = "file"
 mime_type = "text/markdown"
 
 [dependencies]
-repose-core = "0.28"
-repose-ui = "0.28"
-repose-material = "0.28"
-repose-platform = "0.28"
-repose-render-wgpu = "0.28"
-repose-text = { version = "0.28", default-features = false }
+repose-core = "0.39"
+repose-ui = "0.39"
+repose-material = "0.39"
+repose-platform = "0.39"
+repose-render-wgpu = "0.39"
+repose-text = { version = "0.39", default-features = false }
 # repose-core = { path = "../repose/crates/repose-core" }
 # repose-ui = { path = "../repose/crates/repose-ui" }
 # repose-material = { path = "../repose/crates/repose-material" }
@@ -88,13 +88,13 @@ syntect = { git = "https://github.com/trishume/syntect", default-features = fals
 ] }
 
 # rlobkit-dialogs = { path = "../rlobkit/rlobkit-dialogs" }
-rlobkit-dialogs = "0.5"
+rlobkit-dialogs = "0.8"
 flume = "0.12"
 futures-lite = "2"
 
 [target.'cfg(target_os = "android")'.dependencies]
 android_logger = "0.15"
-rlobkit-app-events = { version = "0.5", features = ["jni-bridge"] }
+rlobkit-app-events = { version = "0.8", features = ["jni-bridge"] }
 # rlobkit-app-events = { path = "../rlobkit/rlobkit-app-events", features = ["jni-bridge"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]

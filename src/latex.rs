@@ -1,4 +1,4 @@
-use repose_core::{Overflow, prelude::*, PaddingValues};
+use repose_core::{Overflow, prelude::*, PaddingValues, Dp};
 use repose_ui::*;
 
 fn latex_cmd_to_unicode(cmd: &str) -> Option<&'static str> {
@@ -707,21 +707,21 @@ fn build_math_view(segs: Vec<Seg>, font_size: f32) -> Vec<View> {
         .map(|seg| match seg {
             Seg::Text(t) => Text(t)
                 .font_family("monospace")
-                .size(font_size)
+                .size(Sp(font_size))
                 .color(color)
                 .into(),
             Seg::Sup(children) => {
                 let kids = build_math_view(children, sup_size);
                 Column(Modifier::new()).child((
-                    FlowRow(Modifier::new()).child(kids),
-                    Box(Modifier::new().height(-sup_offset).width(1.0)),
+                    FlowRow(Modifier::new(), FlowRowConfig::default()).child(kids),
+                    Box(Modifier::new().height(Dp(-sup_offset)).width(Dp(1.0))),
                 ))
             }
             Seg::Sub(children) => {
                 let kids = build_math_view(children, sub_size);
                 Column(Modifier::new()).child((
-                    Box(Modifier::new().height(sub_offset).width(1.0)),
-                    FlowRow(Modifier::new()).child(kids),
+                    Box(Modifier::new().height(Dp(sub_offset)).width(Dp(1.0))),
+                    FlowRow(Modifier::new(), FlowRowConfig::default()).child(kids),
                 ))
             }
             Seg::Frac(num, den) => {
@@ -729,12 +729,12 @@ fn build_math_view(segs: Vec<Seg>, font_size: f32) -> Vec<View> {
                 let den_kids = build_math_view(den, font_size);
                 let line_color = color;
                 Column(Modifier::new().align_items(AlignItems::CENTER)).child((
-                    FlowRow(Modifier::new()).child(num_kids),
+                    FlowRow(Modifier::new(), FlowRowConfig::default()).child(num_kids),
                     Box(Modifier::new()
                         .fill_max_width()
-                        .height(1.5)
+                        .height(Dp(1.5))
                         .background(line_color)),
-                    FlowRow(Modifier::new()).child(den_kids),
+                    FlowRow(Modifier::new(), FlowRowConfig::default()).child(den_kids),
                 ))
             }
             Seg::Binom(top, bot) => {
@@ -742,16 +742,16 @@ fn build_math_view(segs: Vec<Seg>, font_size: f32) -> Vec<View> {
                 let bot_kids = build_math_view(bot, font_size);
                 let paren_color = color;
                 Row(Modifier::new().align_items(AlignItems::CENTER)).child((
-                    Text("(").font_family("monospace").size(font_size).color(paren_color),
+                    Text("(").font_family("monospace").size(Sp(font_size)).color(paren_color),
                     Column(Modifier::new().align_items(AlignItems::CENTER)).child((
-                        FlowRow(Modifier::new()).child(top_kids),
-                        FlowRow(Modifier::new()).child(bot_kids),
+                        FlowRow(Modifier::new(), FlowRowConfig::default()).child(top_kids),
+                        FlowRow(Modifier::new(), FlowRowConfig::default()).child(bot_kids),
                     )),
-                    Text(")").font_family("monospace").size(font_size).color(paren_color),
+                    Text(")").font_family("monospace").size(Sp(font_size)).color(paren_color),
                 ))
             }
             Seg::Font(children) => {
-                FlowRow(Modifier::new()).child(build_math_view(children, font_size))
+                FlowRow(Modifier::new(), FlowRowConfig::default()).child(build_math_view(children, font_size))
             }
             Seg::Accent(combining, children) => {
                 let all_text = children.iter().all(|s| matches!(s, Seg::Text(_)));
@@ -765,19 +765,19 @@ fn build_math_view(segs: Vec<Seg>, font_size: f32) -> Vec<View> {
                     text.push_str(combining);
                     Text(text)
                         .font_family("monospace")
-                        .size(font_size)
+                        .size(Sp(font_size))
                         .color(color)
                         .into()
                 } else {
                     let kids = build_math_view(children, font_size);
-                    FlowRow(Modifier::new()).child((
+                    FlowRow(Modifier::new(), FlowRowConfig::default()).child((
                         kids,
                         Box(Modifier::new()
                             .translate(0.0, -font_size * 0.4)
                             .overflow(Overflow::Visible))
                         .child(Text(combining)
                             .font_family("monospace")
-                            .size(font_size)
+                            .size(Sp(font_size))
                             .color(color)),
                     ))
                 }
@@ -795,7 +795,7 @@ fn build_math_view(segs: Vec<Seg>, font_size: f32) -> Vec<View> {
                     let cell_views: Vec<View> = row.iter().map(|cell| {
                         let kids = build_math_view(cell.clone(), font_size);
                         Box(Modifier::new().padding_values(PaddingValues {
-                            left: 3.0, right: 3.0, top: 1.0, bottom: 1.0,
+                            left: Dp(3.0), right: Dp(3.0), top: Dp(1.0), bottom: Dp(1.0),
                         })).child(Row(Modifier::new().align_items(AlignItems::FLEX_START)).child(kids))
                     }).collect();
                     Row(Modifier::new().align_items(AlignItems::FLEX_START)).child(cell_views)
@@ -807,14 +807,14 @@ fn build_math_view(segs: Vec<Seg>, font_size: f32) -> Vec<View> {
 
                 if *env == MatrixEnv::Cases {
                     Row(Modifier::new().align_items(AlignItems::CENTER)).child((
-                        Text("\u{007B}").font_family("monospace").size(font_size * 1.5).color(color),
+                        Text("\u{007B}").font_family("monospace").size(Sp(font_size * 1.5)).color(color),
                         grid,
                     ))
                 } else if !left_delim.is_empty() {
                     Row(Modifier::new().align_items(AlignItems::CENTER)).child((
-                        Text(left_delim).font_family("monospace").size(font_size * 1.2).color(color),
+                        Text(left_delim).font_family("monospace").size(Sp(font_size * 1.2)).color(color),
                         grid,
-                        Text(right_delim).font_family("monospace").size(font_size * 1.2).color(color),
+                        Text(right_delim).font_family("monospace").size(Sp(font_size * 1.2)).color(color),
                     ))
                 } else {
                     grid
@@ -827,31 +827,31 @@ fn build_math_view(segs: Vec<Seg>, font_size: f32) -> Vec<View> {
                     let deg_kids = build_math_view(deg, sup_size);
                     Row(Modifier::new().align_items(AlignItems::CENTER)).child((
                         Box(Modifier::new().translate(0.0, sup_offset))
-                            .child(FlowRow(Modifier::new()).child(deg_kids)),
+                            .child(FlowRow(Modifier::new(), FlowRowConfig::default()).child(deg_kids)),
                         Text("\u{221A}")
                             .font_family("monospace")
-                            .size(font_size)
+                            .size(Sp(font_size))
                             .color(color),
                         Column(Modifier::new().align_items(AlignItems::CENTER)).child((
                             Box(Modifier::new()
                                 .fill_max_width()
-                                .height(1.5)
+                                .height(Dp(1.5))
                                 .background(overline_color)),
-                            FlowRow(Modifier::new()).child(rad_kids),
+                            FlowRow(Modifier::new(), FlowRowConfig::default()).child(rad_kids),
                         )),
                     ))
                 } else {
                     Row(Modifier::new().align_items(AlignItems::CENTER)).child((
                         Text("\u{221A}")
                             .font_family("monospace")
-                            .size(font_size)
+                            .size(Sp(font_size))
                             .color(color),
                         Column(Modifier::new().align_items(AlignItems::CENTER)).child((
                             Box(Modifier::new()
                                 .fill_max_width()
-                                .height(1.5)
+                                .height(Dp(1.5))
                                 .background(overline_color)),
-                            FlowRow(Modifier::new()).child(rad_kids),
+                            FlowRow(Modifier::new(), FlowRowConfig::default()).child(rad_kids),
                         )),
                     ))
                 }
@@ -864,7 +864,7 @@ fn intersperse_vertical(children: Vec<View>, gap: f32) -> Vec<View> {
     let mut result = Vec::with_capacity(children.len().saturating_mul(2).saturating_sub(1));
     for (i, child) in children.into_iter().enumerate() {
         if i > 0 {
-            result.push(Box(Modifier::new().height(gap).width(1.0)));
+            result.push(Box(Modifier::new().height(Dp(gap)).width(Dp(1.0))));
         }
         result.push(child);
     }
@@ -875,7 +875,7 @@ pub(crate) fn render_math_string(text: &str, font_size: f32) -> View {
     let mut chars = text.char_indices().peekable();
     let segs = parse_math_until(&mut chars, false, false);
     let children = build_math_view(segs, font_size);
-    FlowRow(Modifier::new().align_items(AlignItems::FLEX_START)).child(children)
+    FlowRow(Modifier::new().align_items(AlignItems::FLEX_START), FlowRowConfig::default()).child(children)
 }
 
 pub(crate) fn render_display_math(text: &str, font_size: f32) -> View {
